@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KontorAgent-Demo · schema/f</title>
-  <meta name="description" content="Zero-MCP, human-in-the-loop financial operations agent blueprint for legacy Swiss desktop accounting (cubeSQL binary TCP, de-CH, MWST, Workflow 7 Tax-Zero)." />
+  <title>KontorAgent-Demo · Enterprise AI Enablement Blueprint · schema/f</title>
+  <meta name="description" content="Enterprise AI Enablement blueprint demonstrated on regulated legacy Swiss desktop accounting: Zero-MCP micro-skills, deterministic guardrails, human-in-the-loop write gates, and measurable token governance." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -14,6 +14,7 @@
         <span class="brand-mark">schema/f</span>
         <span class="brand-sep">/</span>
         <span class="brand-name">KontorAgent-Demo</span>
+        <span class="brand-tag">AI Enablement Blueprint</span>
       </div>
       <div class="topbar-actions">
         <div class="view-toggle" role="group" aria-label="Viewport preview mode">
@@ -27,30 +28,30 @@
 
   <main class="shell">
     <section class="hero">
-      <p class="eyebrow">ZERO-MCP · PYTHON 3 STDLIB · SWISS SME ACCOUNTING BLUEPRINT</p>
+      <p class="eyebrow">ENTERPRISE AI ENABLEMENT · ZERO-MCP · HUMAN-IN-THE-LOOP · PYTHON 3 STDLIB</p>
       <h1>KontorAgent <span class="muted">(Demo)</span></h1>
       <p class="lead">
-        Safe, cost-disciplined AI operations for legacy Swiss desktop accounting — where deterministic Python handles tax math, <code>de-CH</code> compliance, and write gates, and humans own final sign-off.
+        A production-grounded blueprint for <strong>trustworthy, cost-disciplined AI adoption</strong> in regulated legacy operations — where LLMs handle unstructured extraction, deterministic Python enforces math, compliance, and brand/localization rules at 0 tokens, and humans hold final sign-off.
       </p>
       <p class="lead lead-sub">
-        Fictional <strong>Werkhof Genossenschaft</strong> (<code>Firma_id = 1</code>) blueprint built with a pure-stdlib cubeSQL binary TCP client, <code>&lt; 4 KB</code> read/write CLIs, and on-demand micro-skills.
+        Demonstrated end-to-end on fictional <strong>Werkhof Genossenschaft</strong> (<code>Firma_id = 1</code>, legacy cubeSQL binary TCP): <code>&lt; 4 KB</code> read/write CLIs, on-demand micro-skills, interactive <code>--confirm</code> write gates, and a zero-dependency mock harness for safe CI &amp; onboarding.
       </p>
       <div class="kpi-strip">
         <div class="kpi">
           <div class="kpi-val accent">−81.8% – −89.0%</div>
-          <div class="kpi-lbl">Baseline Prompt Footprint</div>
+          <div class="kpi-lbl">Baseline Prompt Footprint (ADR-001)</div>
         </div>
         <div class="kpi">
           <div class="kpi-val">0 B</div>
-          <div class="kpi-lbl">Always-On MCP Schemas</div>
+          <div class="kpi-lbl">Always-On MCP Tool Schemas</div>
         </div>
         <div class="kpi">
           <div class="kpi-val ok">18 / 18</div>
-          <div class="kpi-lbl">Stdlib Unittest Passing</div>
+          <div class="kpi-lbl">Mock TCP + Guardrail Tests Passing</div>
         </div>
         <div class="kpi">
-          <div class="kpi-val">0</div>
-          <div class="kpi-lbl">External pip Dependencies</div>
+          <div class="kpi-val">100% HITL</div>
+          <div class="kpi-lbl">Fail-Closed <code>--confirm</code> &amp; Unsent Drafts</div>
         </div>
       </div>
     </section>
@@ -66,14 +67,32 @@
         <span class="pill" id="scenarioBadge"></span>
       </div>
 
+      <div class="enablement-strip" id="enablementStrip">
+        <div class="en-cell">
+          <span class="en-key">Enablement Pattern</span>
+          <strong class="en-val" id="enPattern"></strong>
+        </div>
+        <div class="en-cell">
+          <span class="en-key">Model Tiering</span>
+          <span class="en-val" id="enTier"></span>
+        </div>
+        <div class="en-cell">
+          <span class="en-key">Enterprise Equivalent</span>
+          <span class="en-val" id="enEquiv"></span>
+        </div>
+      </div>
+
       <div class="cmd-bar">
-        <span class="prompt">$</span>
-        <code id="cliCommand"></code>
+        <div class="cmd-scroll">
+          <span class="prompt">$</span>
+          <code id="cliCommand"></code>
+        </div>
+        <button type="button" class="copy-btn" id="copyCmdBtn" aria-label="Copy CLI command">Copy</button>
       </div>
 
       <div class="tabs" role="tablist">
         <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="output">
-          Rendered CLI &amp; Preview Output
+          Rendered CLI &amp; HITL Gate
         </button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-tab="guardrails">
           Guardrails &amp; Verifiers Fired
@@ -86,7 +105,10 @@
       <div class="panel" id="panelOutput" role="tabpanel">
         <div id="normStrip" class="norm-strip hidden" aria-label="0-Token normalization diff strip"></div>
         <div id="auditVisual" class="audit-visual hidden"></div>
+        <div id="scaleCalc" class="scale-calc hidden"></div>
         <pre class="terminal" id="renderedOutput"></pre>
+        <div id="hitlBox" class="hitl-box hidden"></div>
+        <div id="sandboxBox" class="sandbox-box hidden"></div>
       </div>
 
       <div class="panel hidden" id="panelGuardrails" role="tabpanel">
@@ -99,7 +121,44 @@
       </div>
     </section>
 
+    <section class="playbook-band" aria-label="Enterprise AI Enablement adoption model">
+      <div class="section-head">
+        <p class="eyebrow">HOW THIS SCALES ACROSS AN ENTERPRISE</p>
+        <h2>4-Stage Safe AI Adoption Maturity Model</h2>
+        <p class="section-sub">
+          How an AI Enablement program earns trust with risk-averse operations, finance, and engineering teams — progressing from zero-risk read-only visibility to a federated org-wide micro-skill catalog.
+        </p>
+      </div>
+      <div class="maturity-grid">
+        <div class="m-card">
+          <span class="m-step">STAGE 01</span>
+          <strong>Read-Only Shadow Preview</strong>
+          <p><code>sh_read.py</code> inspects legacy systems under a <code>&lt; 4 KB</code> budget and archives full JSON to <code>scratch/</code>. Zero write permissions.</p>
+        </div>
+        <div class="m-card">
+          <span class="m-step">STAGE 02</span>
+          <strong>Human-Gated Drafts</strong>
+          <p><code>sh_write.py --confirm</code> creates transactional drafts and <em>unsent</em> emails only after human review of ambiguity and policy warnings.</p>
+        </div>
+        <div class="m-card">
+          <span class="m-step">STAGE 03</span>
+          <strong>Mock Harness &amp; CI Evals</strong>
+          <p>Every dry-run failure (schema drift, key casing, 0-match crashes) becomes a permanent test against an isolated mock server in CI.</p>
+        </div>
+        <div class="m-card">
+          <span class="m-step">STAGE 04</span>
+          <strong>Federated Micro-Skills</strong>
+          <p><code>7</code>-line global invariants (<code>GEMINI.md</code>) + modular on-demand skills (<code>.agents/skills/</code>) scale across teams without prompt bloat.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="doc-links">
+      <a class="doc-card" href="https://github.com/Flx-xlF/KontorAgent-Demo/blob/main/docs/ai-enablement-playbook.md" target="_blank" rel="noopener noreferrer">
+        <span class="doc-tag">PLAYBOOK</span>
+        <strong>Enterprise AI Enablement Playbook</strong>
+        <span>5 transferable patterns, enterprise translation map &amp; Responsible AI pillars ↗</span>
+      </a>
       <a class="doc-card" href="https://github.com/Flx-xlF/KontorAgent-Demo/blob/main/docs/adr-001-zero-mcp-cli.md" target="_blank" rel="noopener noreferrer">
         <span class="doc-tag">ADR-001</span>
         <strong>Zero-MCP CLI-Only Architecture</strong>

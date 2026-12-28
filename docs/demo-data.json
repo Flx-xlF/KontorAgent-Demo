@@ -12,9 +12,14 @@
       "id": "scan-to-draft",
       "icon": "🧾",
       "title": "Scan-to-Draft Batch",
-      "subtitle": "Valid=OK + Multi-Match Warn",
+      "subtitle": "Document-to-ERP · HITL Gate",
       "badge": "0-Token Normalized",
       "badgeClass": "ok",
+      "enablement": {
+        "pattern": "Document-to-ERP Automation",
+        "model_tier": "Vision (messy OCR) → Fast Tier (CLI) → 0-Token Python (Verify)",
+        "enterprise_equivalent": "Unstructured PDFs / contracts / briefs → ERP/CRM drafts with brand, localization & entity-resolution gates"
+      },
       "summary": "2-item batch (1 invoice + 1 offer) with intentional trades shorthand (ELB, Hacken, große, Einlauhblech, Simms). Normalized deterministically to Swiss German (de-CH), recalculated at 8.1% MWST, flagged with an ambiguous ADRESSE match warning for \"Mühle\" (Adress_id=204 vs 701), and verified for Rechnung:/Offerte: Subject↔Body parity.",
       "cli_command": "./scripts/sh_read.py preview-batch examples/sample_draft_batch.json",
       "normalizations": [
@@ -43,12 +48,29 @@
           "to": "Kleinmaterial"
         }
       ],
-      "rendered_output": "### Batch Preview\n- **Draft 1** (`Adress_id=204`, `doc_type=rechnung`): Netto=1200.00 | MWST=97.20 | Brutto=1297.20 | Valid=OK\n  - Header: Betreff=`RESSORT SPENGLEREI/BLECHARBEITEN` | Anrede=`SANIERUNG DACHRINNE UND EINLAUFBLECH OSTSEITE`\n  - Email: To=`info@alte-muehle.example` | Subject=`Rechnung: Sanierung Dachrinne Ostseite, Arlesheim` | Body: Liebe alle, /  / anbei senden wir Euch unsere Rechnung betreffend Sanierung Dachrinne Ostseite, Arlesheim. /  / Freundliche Grüsse / Werkhof Team\n  - WARN: Multiple customer matches for 'Mühle': candidates Adress_id=204, 701; selected 204.\n- **Draft 2** (`Adress_id=512`, `doc_type=angebot`): Netto=1450.00 | MWST=117.45 | Brutto=1567.45 | Valid=OK\n  - Header: Betreff=`RESSORT MALERATELIER/RENOVATIONEN` | Anrede=`NEUANSTRICH LADENEINGANG THERWIL`\n  - Email: To=`buchhaltung@lindenhof.example` | Subject=`Offerte: Neuanstrich Ladeneingang Therwil` | Body: Liebe alle, /  / anbei senden wir Euch unsere Offerte betreffend Neuanstrich Ladeneingang Therwil. /  / Freundliche Grüsse / Werkhof Team\n\nValidated payload saved to `scratch/validated_batch.json`.",
+      "hitl_gate": {
+        "title": "Interactive Human-in-the-Loop Write Gate",
+        "note": "Read-only preview (`sh_read.py`) is physically separated from state mutations (`sh_write.py`). Try executing without approval first, then approve after reviewing the `Mühle` multi-match warning.",
+        "blocked_label": "1. Run sh_write.py (No --confirm)",
+        "blocked_cmd": "./scripts/sh_write.py commit-batch scratch/validated_batch.json",
+        "blocked_exit": "EXIT 2 · BLOCKED",
+        "blocked_output": "ERROR: Refusing to run mutating command 'commit-batch' without explicit --confirm flag.\nPolicy: Present the < 4 KB preview to a human operator and confirm Adress_id=204 vs 701 first.",
+        "approved_label": "2. Human Review → Run --confirm",
+        "approved_cmd": "./scripts/sh_write.py commit-batch scratch/validated_batch.json --confirm",
+        "approved_exit": "EXIT 0 · COMMITTED (UNSENT DRAFT)",
+        "approved_output": "BEGIN TRANSACTION;\n  INSERT AUFTRAG (Firma_id=1, Entwurf=1, Art=4, Adress_id=204, Brutto=1297.20) -> Auftrag_rowid=102\n  INSERT POSITION (2 rows) -> OK\n  INSERT AUFTRAG (Firma_id=1, Entwurf=1, Art=1, Adress_id=512, Brutto=1567.45) -> Auftrag_rowid=103\n  INSERT POSITION (1 row)  -> OK\nCOMMIT;\n\n### Commit Receipt\n- Draft 1: Auftrag_rowid=102 | Entwurf=1 | Email draft created (`sent: false` — awaiting manual send)\n- Draft 2: Auftrag_rowid=103 | Entwurf=1 | Email draft created (`sent: false` — awaiting manual send)\n- Audit log: 0 autonomous external actions sent."
+      },
+      "rendered_output": "### Batch Preview\n- **Draft 1** (`Adress_id=204`, `doc_type=rechnung`): Netto=1200.00 | MWST=97.20 | Brutto=1297.20 | Valid=OK\n  - Header: Betreff=`RESSORT SPENGLEREI/BLECHARBEITEN` | Anrede=`SANIERUNG DACHRINNE UND EINLAUFBLECH OSTSEITE`\n  - Email: To=`verwaltung@muehlebach.example` | Subject=`Rechnung: Sanierung Dachrinne Ostseite, Arlesheim` | Body: Liebe alle, /  / anbei senden wir Euch unsere Rechnung betreffend Sanierung Dachrinne Ostseite, Arlesheim. /  / Freundliche Grüsse / Werkhof Team\n  - WARN: Multiple customer matches for 'Mühle': candidates Adress_id=204, 701; selected 204.\n- **Draft 2** (`Adress_id=512`, `doc_type=angebot`): Netto=1450.00 | MWST=117.45 | Brutto=1567.45 | Valid=OK\n  - Header: Betreff=`RESSORT MALERATELIER/RENOVATIONEN` | Anrede=`NEUANSTRICH LADENEINGANG THERWIL`\n  - Email: To=`buchhaltung@lindenhof.example` | Subject=`Offerte: Neuanstrich Ladeneingang Therwil` | Body: Liebe alle, /  / anbei senden wir Euch unsere Offerte betreffend Neuanstrich Ladeneingang Therwil. /  / Freundliche Grüsse / Werkhof Team\n\nValidated payload saved to `scratch/validated_batch.json`.",
       "guardrails": [
+        {
+          "name": "Untrusted-Data Isolation",
+          "status": "PASS",
+          "detail": "Scanned documents are parsed strictly into typed line-item fields; embedded prompt instructions are ignored."
+        },
         {
           "name": "de-CH ß → ss",
           "status": "PASS",
-          "detail": "Converted \"große\" → \"grosse\" across kopftext and positions."
+          "detail": "Converted \"große\" → \"grosse\" across kopftext and positions at 0 LLM tokens."
         },
         {
           "name": "Shorthand Dictionary",
@@ -78,7 +100,7 @@
         {
           "name": "Werkhof Team Sign-Off",
           "status": "PASS",
-          "detail": "Tone inferred as \"Euch\" for cooperative/AG; signed off with \"Werkhof Team\"."
+          "detail": "Tone inferred as \"Euch\" for cooperative/AG; signed off with \"Werkhof Team\"; email draft remains unsent."
         }
       ],
       "artifact_label": "scratch/validated_batch.json",
@@ -93,10 +115,10 @@
             "anrede": "SANIERUNG DACHRINNE UND EINLAUFBLECH OSTSEITE",
             "kurzbeschrieb": "Sanierung Dachrinne Ostseite, Arlesheim",
             "bearbeiter": "Lukas Meier",
-            "kopftext": "Liebe alle,\nwie besprochen senden wir Euch unsere Rechnung betreffend Sanierung Dachrinne Ostseite, Arlesheim (grosse Arbeiten abgeschlossen).",
+            "kopftext": "Objekt: Liegenschaft Mühlenweg 12, 4144 Arlesheim\n\nLiebe alle,\nwie besprochen senden wir Euch unsere Rechnung betreffend Sanierung Dachrinne Ostseite, Arlesheim (grosse Arbeiten abgeschlossen).",
             "fusstext": "Zahlbar innert 30 Tagen netto.",
             "grussformel": "Freundliche Grüsse\nWerkhof Team",
-            "email_to": "info@alte-muehle.example",
+            "email_to": "verwaltung@muehlebach.example",
             "email_subject": "Rechnung: Sanierung Dachrinne Ostseite, Arlesheim",
             "email_body": "Liebe alle,\n\nanbei senden wir Euch unsere Rechnung betreffend Sanierung Dachrinne Ostseite, Arlesheim.\n\nFreundliche Grüsse\nWerkhof Team",
             "positions": [
@@ -131,7 +153,7 @@
               "bearbeiter": "Lukas Meier",
               "betreff": "RESSORT SPENGLEREI/BLECHARBEITEN",
               "anrede": "SANIERUNG DACHRINNE UND EINLAUFBLECH OSTSEITE",
-              "kopftext": "Liebe alle,\nwie besprochen senden wir Euch unsere Rechnung betreffend Sanierung Dachrinne Ostseite, Arlesheim (grosse Arbeiten abgeschlossen).",
+              "kopftext": "Objekt: Liegenschaft Mühlenweg 12, 4144 Arlesheim\n\nLiebe alle,\nwie besprochen senden wir Euch unsere Rechnung betreffend Sanierung Dachrinne Ostseite, Arlesheim (grosse Arbeiten abgeschlossen).",
               "fusstext": "Zahlbar innert 30 Tagen netto.",
               "grussformel": "Freundliche Grüsse\nWerkhof Team",
               "notizen": "",
@@ -329,11 +351,28 @@
       "id": "mwst-h2-2026",
       "icon": "🏦",
       "title": "Bi-Annual MWST-Abrechnung",
-      "subtitle": "H2 2026 · Saldosteuersatz",
+      "subtitle": "Compliance Audit · 0 Rappen",
       "badge": "0 / 0 Rappen Residual",
       "badgeClass": "ok",
-      "summary": "Swiss Saldosteuersatz (3.7% ZS / 5.3% M, vereinnahmt) return across Ziffer 200, 321, and 331. Verifies 2202/2203 clearing accounts down to 0 Rappen residual and validates the headerless CR-delimited 10-column Agent Buchungen Import .txt (including quoted semicolons and split-booking rows).",
+      "enablement": {
+        "pattern": "Regulated Compliance & Export Validation",
+        "model_tier": "Fast Tier (orchestration) → 0-Token Python (tax math & .txt contract)",
+        "enterprise_equivalent": "SOX/IFRS tax & compliance filing + strict legacy EDI/CSV import verification"
+      },
+      "summary": "Swiss Saldosteuersatz (3.7% ZS / 5.3% M, vereinnahmt) return across Ziffer 200, 321, and 331. Verifies 2202/2203 clearing accounts down to 0 Rappen residual (2368 + 2816 = 5184.00; 2014 + 1064 = 3078.00) and validates the headerless CR-delimited 10-column Agent Buchungen Import .txt.",
       "cli_command": "./scripts/sh_read.py mwst --year 2026 --half 2 && ./scripts/sh_read.py verify-txt examples/sample_buchungen_import.txt",
+      "hitl_gate": {
+        "title": "Interactive Export & Contract Verification Gate",
+        "note": "Exporting accounting import files requires `--confirm` and triggers an immediate post-write `verify_buchungen_txt()` check.",
+        "blocked_label": "1. Run export-mwst (No --confirm)",
+        "blocked_cmd": "./scripts/sh_write.py export-mwst --year 2026 --half 2 --export-path scratch/mwst_h2_2026.txt",
+        "blocked_exit": "EXIT 2 · BLOCKED",
+        "blocked_output": "ERROR: Refusing to run mutating command 'export-mwst' without explicit --confirm flag.\nPolicy: Verify ESTV Ziffer 200/321/331 and 0/0 Rappen clearing before generating import file.",
+        "approved_label": "2. Human Review → Export + Verify",
+        "approved_cmd": "./scripts/sh_write.py export-mwst --year 2026 --half 2 --export-path scratch/mwst_h2_2026.txt --confirm",
+        "approved_exit": "EXIT 0 · EXPORTED & VERIFIED",
+        "approved_output": "Wrote 4 clearing rows -> scratch/mwst_h2_2026.txt\nPost-write contract verification:\n  - Encoding: UTF-8 (no BOM) -> PASS\n  - Line endings: CR (\\r) only, 0 LF bytes -> PASS\n  - Columns: 10/10 via csv.reader (quoted semicolons preserved) -> PASS\n  - Clearing math: 2202 (2368.00 + 2816.00 = 5184.00) | 2203 (2014.00 + 1064.00 = 3078.00) -> 0 / 0 Rappen residual\nOK: `scratch/mwst_h2_2026.txt` ready for ShakeHands Agent Buchungen Import."
+      },
       "rendered_output": "### MWST-Abrechnung 2026 H2\n- Full JSON: `scratch/mwst_h2_2026.json`\n- Ziffer 200: 102000.00 | Ziffer 321 (ZS): 64000.00 (Tax 2368.00) | Ziffer 331 (M): 38000.00 (Tax 2014.00)\n- Payable CHF: **4382.00** | 2202/2203 residual Rappen: 0 / 0 | Proposed Umbuchung rows: 4\n\nOK: `examples/sample_buchungen_import.txt` valid (4 data rows).",
       "guardrails": [
         {
@@ -349,7 +388,7 @@
         {
           "name": "2202 / 2203 Clearing Check",
           "status": "PASS",
-          "detail": "Projected residual after Umbuchung: 0 / 0 Rappen."
+          "detail": "2202: 2,368.00 + 2,816.00 = 5,184.00; 2203: 2,014.00 + 1,064.00 = 3,078.00 (0 / 0 Rappen residual; 3,880.00 P&L credit)."
         },
         {
           "name": "UTF-8 No-BOM + CR (\\r) Only",
@@ -384,7 +423,7 @@
           "konto_2203_projected_after_clearing_rappen": 0,
           "mwst_credit_to_pl_chf": "3880.00"
         },
-        "sample_txt_escaped_cr": "31.12.2026;MWST-2026-H2;\"MWST 2026 H2 ZS (3.7%); Clearing 2202\";2202;2200;3515.00;;Saldosteuersatz vereinnahmt;2026;CHF\\r\n31.12.2026;MWST-2026-H2;\"MWST 2026 H2 M (5.3%); Clearing 2203\";2203;2200;2014.00;;Saldosteuersatz vereinnahmt;2026;CHF\\r\n31.12.2026;MWST-2026-H2;Umbuchung MWST-Differenz ZS 2026 H2;2202;3411;4180.00;;Splitbuchung 1/2 Ausgleich 2202;2026;CHF\\r\n31.12.2026;MWST-2026-H2;Umbuchung MWST-Differenz M 2026 H2;2203;3413;1064.00;;Splitbuchung 2/2 Ausgleich 2203;2026;CHF\\r\n",
+        "sample_txt_escaped_cr": "31.12.2026;MWST-2026-H2;\"MWST 2026 H2 ZS (3.7%); Clearing 2202\";2202;2200;2368.00;;Saldosteuersatz vereinnahmt;2026;CHF\\r\n31.12.2026;MWST-2026-H2;\"MWST 2026 H2 M (5.3%); Clearing 2203\";2203;2200;2014.00;;Saldosteuersatz vereinnahmt;2026;CHF\\r\n31.12.2026;MWST-2026-H2;Umbuchung MWST-Differenz ZS 2026 H2;2202;3411;2816.00;;Splitbuchung 1/2 Ausgleich 2202;2026;CHF\\r\n31.12.2026;MWST-2026-H2;Umbuchung MWST-Differenz M 2026 H2;2203;3413;1064.00;;Splitbuchung 2/2 Ausgleich 2203;2026;CHF\\r\n",
         "txt_verification": {
           "ok": true,
           "errors": [],
@@ -396,11 +435,28 @@
       "id": "tax-zero-phase-a",
       "icon": "⚖️",
       "title": "Workflow 7 Tax-Zero",
-      "subtitle": "Mid-Dec Phase A Simulation",
+      "subtitle": "Decision Simulation · Policy Lock",
       "badge": "Nov Payroll Guard",
       "badgeClass": "warn",
+      "enablement": {
+        "pattern": "Executive Decision Simulation & Policy Guards",
+        "model_tier": "0-Token Python (simulation) → Flagship Tier (complex closing judgment only)",
+        "enterprise_equivalent": "Forecasting / compensation / budget scenario modeling with deterministic pre-condition blockers"
+      },
       "summary": "Steers year-end Jahresergebnis toward CHF 0 ± 50 via one combined mid-December Bezug payout rounded to CHF 50 across 5001 (Nadine Keller), 5002 (Lukas Meier), and 5009 (Marco Brunner). Excludes 5003 (Timo Schmid), keeps BVG fixed, evaluates 0% / 50% / 100% H2 MWST open-invoice collection sensitivity, and checks the 1010 cash buffer.",
       "cli_command": "./scripts/sh_read.py tax-zero --year 2026 --kwargs-json '{\"as_of\":\"2026-12-15\",\"open_invoices_chf\":14500}'",
+      "hitl_gate": {
+        "title": "Policy Guardrail Beyond --confirm (Phase A Blocker)",
+        "note": "Even WITH `--confirm`, `sh_write.py` refuses premature year-end export when business pre-conditions fail (date < Dec 31, missing Nov payroll, unbooked H2 MWST).",
+        "blocked_label": "1. Try Phase A Export (With --confirm)",
+        "blocked_cmd": "./scripts/sh_write.py export-year-end --year 2026 --export-path scratch/ye_2026.txt --kwargs-json '{\"as_of\":\"2026-12-15\"}' --confirm",
+        "blocked_exit": "EXIT 1 · POLICY GUARD BLOCKED",
+        "blocked_output": "ERROR: Refusing Phase A year-end export (0 files written):\n  - Date 2026-12-15 is before 2026-12-31 closing cutoff (Phase A is simulation-only)\n  - WARN: November 2026 salaries not yet imported in BUCHUNG\n  - WARN: H2 MWST clearing has not been booked yet\nPass --force-export only if explicitly authorized to override policy guards.",
+        "approved_label": "2. Simulate Phase B (Dec 31 Ready)",
+        "approved_cmd": "./scripts/sh_write.py export-year-end --year 2026 --export-path scratch/yearend_2026.txt --kwargs-json '{\"as_of\":\"2026-12-31\"}' --confirm",
+        "approved_exit": "EXIT 0 · PHASE B VERIFIED",
+        "approved_output": "Pre-condition checks (Dec 31 cutoff, Nov payroll booked, H2 MWST cleared) -> ALL PASS\nExcluded non-bonus account 5003 -> VERIFIED\nLiquidity buffer 1010 (79,025.00 >= 15,000.00 CHF) -> PASS\nWrote verified CR-delimited closing rows -> scratch/yearend_2026.txt (0 errors)."
+      },
       "rendered_output": "### Year-End Tax-Zero Simulation 2026 (A (Mid-Dec Simulation))\n- Full JSON: `scratch/tax_zero_2026.json`\n- Ratio source: `jan_oct_provisional` | Combined Dec Net Pool: **9450.00** | Projected Final Profit: **-2.75**\n- Cash 1010: 88475.00 | Projected Free Cash: 79025.00 | Buffer OK: True\n  - `5001` Nadine Keller: Dec Combined Net=4200.00 CHF (Jan-Nov 44.44%)\n  - `5002` Lukas Meier: Dec Combined Net=3150.00 CHF (Jan-Nov 33.33%)\n  - `5009` Marco Brunner: Dec Combined Net=2100.00 CHF (Jan-Nov 22.22%)\n- H2 MWST sensitivity:\n  - Open Paid 0%: Collected=0.00 | H2 MWST=3850.00 | Profit=-300.00 | Opt Pool=9150.00\n  - Open Paid 50%: Collected=7250.00 | H2 MWST=4147.25 | Profit=-2.75 | Opt Pool=9450.00\n  - Open Paid 100%: Collected=14500.00 | H2 MWST=4444.50 | Profit=294.50 | Opt Pool=9750.00\n- WARN: November 2026 salaries not yet imported in BUCHUNG; ratio weights are provisional.",
       "guardrails": [
         {
@@ -517,9 +573,14 @@
       "id": "zero-mcp-audit",
       "icon": "⚡",
       "title": "Zero-MCP Architecture Audit",
-      "subtitle": "-81.8% to -89.0% Context",
+      "subtitle": "Token Economics · Org Scale",
       "badge": "0 MCP Schema Bytes",
       "badgeClass": "accent",
+      "enablement": {
+        "pattern": "Protocol Right-Sizing & Org-Wide Token Governance",
+        "model_tier": "Progressive Micro-Skills + Fast-Tier Default + < 4 KB Stdout Cap",
+        "enterprise_equivalent": "Thin bounded CLIs for local/legacy systems vs. governed MCP for cloud SSO ecosystems — sharing the same context & HITL discipline"
+      },
       "summary": "Side-by-side comparison of Legacy MCP Multi-Turn Loop vs. Zero-MCP Turn-0 Harvester + Read/Write CLI using exact measured byte and line counts from ADR-001. Eliminates 4,158–12,853 bytes of always-on MCP tool schemas and replaces the 10,403-byte WORKFLOWS.md manual with 3 on-demand micro-skills.",
       "cli_command": "wc -c -l GEMINI.md .agents/skills/*/SKILL.md",
       "rendered_output": "### Measured Prompt-Context Footprint (Before vs. After)\n- Legacy always-loaded baseline (rules + WORKFLOWS.md + 7 active MCP schemas):\n  - Compact JSON schemas: 15,728 bytes (1,167 + 10,403 + 4,158)\n  - Pretty JSON schemas:  18,570 bytes (1,167 + 10,403 + 7,000)\n- KontorAgent-Demo baseline (GEMINI.md + 1 micro-skill + 0 MCP schemas):\n  - GEMINI.md:            1,247 bytes (7 lines, strictly < 40 lines)\n  - 1 micro-skill:        790–1,615 bytes (20–32 lines, loaded on demand)\n  - Active MCP schemas:   0 bytes (-100%)\n  - Total per turn:       2,037–2,862 bytes (-81.8% to -89.0%)\n\n### Live Dry-Run Classes Caught Before Production\n1. SQL schema drift: TotalNetto vs. GesamtNettoFW / _rowid\n2. Lookup key normalization: Adress_id vs. adress_id, RA_Email vs. email\n3. Unresolved customer: NoneType crash → graceful exit 1 with diagnostic\n4. Test isolation: load_dotenv() moved strictly into CLI main()",

@@ -40,6 +40,16 @@ Measured directly from the source workspace files (byte and line counts; zero pr
 
 *Note: All numbers above are exact measured prompt-context byte footprints (`wc -c`, `json.dumps()` on `_tool_definitions()` / `_all_tool_definitions()`), not vendor-specific billing estimates.*
 
+## Protocol Right-Sizing: When to Use Bounded CLIs vs. Governed MCP
+
+Choosing a Zero-MCP CLI architecture here is a **context-driven trade-off for a local, single-tenant legacy system**, not a blanket rejection of MCP:
+
+| Dimension | Bounded Read/Write CLIs + Micro-Skills *(This Blueprint)* | Governed MCP Servers |
+|---|---|---|
+| **Primary fit** | Local/legacy single-tenant systems, high-frequency deterministic pre/post-checks, air-gapped or zero-dependency setups | Multi-application cloud ecosystems requiring OAuth/SSO delegation, dynamic cross-client tool discovery, centralized audit logs, and shared team integrations |
+| **Context & schema footprint** | `0 B` always-on tool schemas (`−81.8%` to `−89.0%` baseline prompt footprint here); `--help` & micro-skills loaded strictly on demand | Higher baseline schema overhead unless tool catalogs are tightly scoped/routed; benefits from progressive skill disclosure and `< 4 KB` response caps |
+| **Shared governance invariants** | Hard read/write split, deterministic 0-token verifiers, fail-closed `--confirm` HITL gates, and mock-harness CI | Identical governance discipline applied at the MCP gateway/tool boundary (RBAC, OAuth scopes, deterministic validators, and human approval gates) |
+
 ## Lessons from Live Dry Runs (Mock vs. Reality)
 
 Before publishing this blueprint, running live read-only dry runs against real desktop cubeSQL schemas caught four concrete failure classes that synthetic mocks initially missed:

@@ -8,7 +8,7 @@ CLI commands (`status`, `harvest-inbox`, `find-customer`, `preview-batch`,
 
 Usage:
     python3 examples/run_demo_mock.py
-    python3 examples/run_demo_mock.py --dump-json docs/demo-data.json
+    python3 examples/run_demo_mock.py --dump-json scratch/mock_capture.json
 """
 
 from __future__ import annotations
