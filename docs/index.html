@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KontorAgent-Demo · schema/f</title>
+  <meta name="description" content="Zero-MCP, human-in-the-loop financial operations agent blueprint for legacy Swiss desktop accounting (cubeSQL binary TCP, de-CH, MWST, Workflow 7 Tax-Zero)." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">schema/f</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-name">KontorAgent-Demo</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="view-toggle" role="group" aria-label="Viewport preview mode">
+          <button type="button" class="toggle-btn active" data-view="expanded">Expanded</button>
+          <button type="button" class="toggle-btn" data-view="mobile">Mobile (390px)</button>
+        </div>
+        <a class="repo-link" href="https://github.com/Flx-xlF/KontorAgent-Demo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">ZERO-MCP · PYTHON 3 STDLIB · SWISS SME ACCOUNTING BLUEPRINT</p>
+      <h1>KontorAgent <span class="muted">(Demo)</span></h1>
+      <p class="lead">
+        Human-in-the-loop financial operations for legacy Swiss desktop accounting
+        (<strong>Werkhof Genossenschaft</strong>, fictional <code>Firma_id = 1</code>).
+        Native binary <code>SQLS v4</code> TCP client, token-budgeted <code>&lt; 4 KB</code> CLIs,
+        on-demand micro-skills, and 0-token deterministic <code>de-CH</code>, MWST, and Tax-Zero guardrails.
+      </p>
+      <div class="kpi-strip">
+        <div class="kpi">
+          <div class="kpi-val accent">−81.8% – −89.0%</div>
+          <div class="kpi-lbl">Baseline Prompt Footprint</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">0 B</div>
+          <div class="kpi-lbl">Always-On MCP Schemas</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val ok">18 / 18</div>
+          <div class="kpi-lbl">Stdlib Unittest Passing</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">0</div>
+          <div class="kpi-lbl">External pip Dependencies</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scenario-bar" id="scenarioBar" aria-label="Demo scenarios"></section>
+
+    <section class="workspace" id="workspace">
+      <div class="scenario-head">
+        <div>
+          <h2 id="scenarioTitle">Loading…</h2>
+          <p class="scenario-summary" id="scenarioSummary"></p>
+        </div>
+        <span class="pill" id="scenarioBadge"></span>
+      </div>
+
+      <div class="cmd-bar">
+        <span class="prompt">$</span>
+        <code id="cliCommand"></code>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="output">
+          Rendered CLI &amp; Preview Output
+        </button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="guardrails">
+          Guardrails &amp; Verifiers Fired
+        </button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="artifact">
+          Underlying JSON / Export Artifact
+        </button>
+      </div>
+
+      <div class="panel" id="panelOutput" role="tabpanel">
+        <div id="auditVisual" class="audit-visual hidden"></div>
+        <pre class="terminal" id="renderedOutput"></pre>
+      </div>
+
+      <div class="panel hidden" id="panelGuardrails" role="tabpanel">
+        <div class="guardrail-grid" id="guardrailGrid"></div>
+      </div>
+
+      <div class="panel hidden" id="panelArtifact" role="tabpanel">
+        <div class="artifact-meta" id="artifactLabel"></div>
+        <pre class="terminal json-view" id="artifactJson"></pre>
+      </div>
+    </section>
+
+    <section class="doc-links">
+      <a class="doc-card" href="adr-001-zero-mcp-cli.md">
+        <span class="doc-tag">ADR-001</span>
+        <strong>Zero-MCP CLI-Only Architecture</strong>
+        <span>4 optimization rules, measured byte comparisons &amp; live dry-run lessons →</span>
+      </a>
+      <a class="doc-card" href="governance.md">
+        <span class="doc-tag">GOVERNANCE</span>
+        <strong>Threat Model &amp; Safety Gates</strong>
+        <span>Untrusted scans, <code>--confirm</code> write lock, tenant isolation &amp; error 7020 guard →</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>100% synthetic demo data (<code>Werkhof Genossenschaft</code> · Basel-Landschaft). Zero telemetry, zero build step.</span>
+      <span>Built by <a href="https://github.com/Flx-xlF" target="_blank" rel="noopener noreferrer">schema/f</a> · <a href="https://github.com/Flx-xlF/KontorAgent-Demo" target="_blank" rel="noopener noreferrer">Source (MIT)</a></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+.env.local
+mcp_config.json
+
+# Databases & backups
+*.sdb
+*.sqlite
+*.sqlite3
+.kontor_backups/
+
+# Local inbox & scratch outputs
+raw_invoices/
+raw_offers/
+scratch/
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# macOS
+.DS_Store

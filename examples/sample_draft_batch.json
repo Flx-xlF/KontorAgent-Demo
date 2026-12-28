@@ -1,0 +1,62 @@
+[
+  {
+    "doc_type": "rechnung",
+    "customer_query": "M",
+    "ressort": "SPENGLEREI",
+    "datum": "2026-12-10",
+    "betreff": "RESSORT SPENGLEREI/BLECHARBEITEN",
+    "anrede": "SANIERUNG DACHRINNE UND ELB OSTSEITE",
+    "kurzbeschrieb": "Sanierung Dachrinne Ostseite",
+    "bearbeiter": "Lukas Meier",
+    "kopftext": "Liebe alle,\nwie besprochen senden wir Euch die Rechnung für Sanierung Dachrinne Ostseite (große Arbeiten abgeschlossen).",
+    "fusstext": "Zahlbar innert 30 Tagen netto.",
+    "grussformel": "Freundliche Grüsse\nWerkhof Team",
+    "email_to": "info@alte-muehle.example",
+    "email_subject": "Rechnung: Sanierung Dachrinne Ostseite",
+    "email_body": "Liebe alle,\n\nanbei senden wir Euch die Rechnung für Sanierung Dachrinne Ostseite.\n\nFreundliche Grüsse\nWerkhof Team",
+    "positions": [
+      {
+        "bezeichnung": "ELB und große Hacken montieren inkl. kl. & verbrauchsmaterial",
+        "einheit": "Std.",
+        "menge": 6.5,
+        "einzelpreis_netto_chf": 120.00,
+        "ekonto": "3411",
+        "steuersatz": "U8.1 ZS"
+      },
+      {
+        "bezeichnung": "Einlauhblech Titanzink nach Mass",
+        "einheit": "Stk.",
+        "menge": 2,
+        "einzelpreis_netto_chf": 210.00,
+        "ekonto": "3411",
+        "steuersatz": "U8.1 ZS"
+      }
+    ]
+  },
+  {
+    "doc_type": "angebot",
+    "adress_id": 512,
+    "ressort": "MALER",
+    "datum": "2026-12-12",
+    "betreff": "RESSORT MALERATELIER/RENOVATIONEN",
+    "anrede": "NEUANSTRICH LADENEINGANG THERWIL",
+    "kurzbeschrieb": "Neuanstrich Ladeneingang Therwil",
+    "bearbeiter": "Marco Brunner",
+    "kopftext": "Liebe alle,\ngerne senden wir Euch unsere Offerte für Neuanstrich Ladeneingang Therwil.",
+    "fusstext": "Offerte gültig 30 Tage.",
+    "grussformel": "Freundliche Grüsse\nWerkhof Team",
+    "email_to": "buchhaltung@lindenhof.example",
+    "email_subject": "Offerte: Neuanstrich Ladeneingang Therwil",
+    "email_body": "Liebe alle,\n\nanbei senden wir Euch unsere Offerte für Neuanstrich Ladeneingang Therwil.\n\nFreundliche Grüsse\nWerkhof Team",
+    "positions": [
+      {
+        "bezeichnung": "Simms anschleifen und 2x deckend streichen",
+        "einheit": "Psch.",
+        "menge": 1,
+        "einzelpreis_netto_chf": 1450.00,
+        "ekonto": "3413",
+        "steuersatz": "U8.1 M"
+      }
+    ]
+  }
+]
