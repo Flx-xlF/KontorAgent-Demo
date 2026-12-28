@@ -34,13 +34,6 @@ Most AI pilots stall in Finance, Operations, or Legal due to **trust gaps, secur
 
 Explore all four scenarios in the browser: **[https://flx-xlf.github.io/KontorAgent-Demo/](https://flx-xlf.github.io/KontorAgent-Demo/)**
 
-```mermaid
-flowchart LR
-  A["1. Untrusted Input<br/>(Scans · Legacy DB)"] --> B["2. 0-Token Core<br/>(VAT · de-CH · Parity)"]
-  B --> C["3. Human Review Gate<br/>(sh_write.py --confirm)"]
-  C --> D["4. Safe Output<br/>(Draft DB · sent: false)"]
-```
-
 * 🧾 **Scan-to-Draft Batch** — Shorthand/OCR normalization, live 0-token normalizer & architectural prompt-injection defense, entity-match warning, and `--confirm` gate.
 * 🏦 **Bi-Annual VAT / MWST** — Swiss Saldosteuersatz return, exact `0 / 0` Rappen clearing, and headerless CR-delimited `.txt` contract check.
 * ⚖️ **Year-End Tax-Zero** — Combined bonus payout simulation, liquidity buffer gauge, VAT sensitivity, and Phase A policy blocker that overrides `--confirm`.
