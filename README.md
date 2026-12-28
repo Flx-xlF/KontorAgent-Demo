@@ -21,8 +21,8 @@ Most AI pilots stall in Finance, Operations, or Legal due to **trust gaps, secur
 | Pillar | In This Repo | Enterprise Equivalent |
 |---|---|---|
 | **Deterministic Core** | LLMs extract scan fields; `core/kontor_verify.py` enforces `8.1%` VAT math, `de-CH` style, and `.txt` contracts at **0 tokens**. | Keep LLMs on unstructured inputs; enforce brand, tax, and ERP rules in tested code. |
-| **Progressive Disclosure** | Concise rules (`GEMINI.md`, `1,247 B`) + `3` on-demand micro-skills + **`0 B`** always-on MCP overhead (**`−81.8%` to `−89.0%`** context). | Federated skill libraries that scale across 50–500+ seats without prompt bloat. |
-| **Fail-Closed HITL** | Read/write split (`sh_read.py` / `sh_write.py`), `--confirm` gate (`exit 2`), policy blockers, tenant lock, unsent email drafts. | Verifiable human accountability, prompt-injection isolation, and audit trails. |
+| **Progressive Disclosure** | Concise rules (`GEMINI.md`, `1,247 B`) + `3` on-demand micro-skills + **`0 B`** always-on MCP overhead (**`−81.8%` to `−89.0%`** context). | Shared skill libraries that scale across 50–500+ seats without prompt bloat. |
+| **Fail-Closed Human Review (HITL)** | Read/write split (`sh_read.py` / `sh_write.py`), `--confirm` gate (`exit 2`), policy blockers, tenant lock, unsent email drafts. | Verifiable human accountability, prompt-injection isolation, and audit trails. |
 | **Context Budgeting** | `< 4 KB` (`3,800 B`) stdout cap with full JSON in `scratch/`; fast-tier default, flagship reserved for messy scans. | Predictable unit economics and low latency at volume. |
 | **Mock Harness & CI** | In-process binary TCP mock server + `18` stdlib tests (zero `pip` installs, zero live DB). | Safe demos, onboarding, and regression gates from dry-run lessons. |
 
@@ -59,7 +59,7 @@ Explore all four scenarios in the browser: **[https://flx-xlf.github.io/KontorAg
 ## 🚀 Quickstart
 
 ```bash
-git clone [https://github.com/Flx-xlF/KontorAgent-Demo.git](https://github.com/Flx-xlF/KontorAgent-Demo.git)
+git clone git clone [https://github.com/Flx-xlF/KontorAgent-Demo.git](https://github.com/Flx-xlF/KontorAgent-Demo.git)
 cd KontorAgent-Demo
 
 # Run all 18 isolated unit & mock TCP tests (no .env required)
