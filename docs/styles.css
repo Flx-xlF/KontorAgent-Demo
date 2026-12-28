@@ -165,9 +165,7 @@ body.mobile-preview .kpi-strip {
 body.mobile-preview .wf-two-col,
 body.mobile-preview .metric-strip-3,
 body.mobile-preview .scale-metrics,
-body.mobile-preview .maturity-grid,
-body.mobile-preview .protocol-grid,
-body.mobile-preview .doc-links {
+body.mobile-preview .protocol-grid {
   grid-template-columns: 1fr;
 }
 
@@ -227,8 +225,6 @@ body.mobile-preview .pipeline-bar {
 }
 
 .hero-caption code,
-.m-card code,
-.doc-card code,
 .wf-note code,
 .defense-callout code,
 .blocker-card code {
@@ -1425,91 +1421,40 @@ body.mobile-preview .pipeline-bar {
   color: var(--ink-muted);
 }
 
-/* ── Compact Maturity Strip & Doc Links ──────────────────────────────────── */
-.maturity-band {
-  margin-top: 20px;
+/* ── Compact Deep-Dive Link Strip ──────────────────────────────────────── */
+.doc-strip {
+  margin-top: 16px;
+  padding: 11px 16px;
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: 16px 18px;
-}
-
-.maturity-head {
-  margin-bottom: 12px;
-}
-
-.maturity-head h2 {
-  margin: 0;
-  font-size: 17px;
-  letter-spacing: -0.02em;
-}
-
-.maturity-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.m-card {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  padding: 10px 12px;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  font-size: 12.5px;
 }
 
-.m-step {
+.doc-strip-label {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
-  color: var(--accent);
-  letter-spacing: 0.08em;
-}
-
-.m-card strong {
-  font-size: 13px;
-}
-
-.m-card p {
-  margin: 0;
-  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--ink-muted);
-  line-height: 1.4;
 }
 
-.doc-links {
-  margin-top: 14px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.doc-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 13px 15px;
-  text-decoration: none;
+.doc-strip a {
   color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.doc-card:hover {
-  border-color: var(--ink);
-}
-
-.doc-tag {
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 700;
+.doc-strip a:hover {
   color: var(--accent);
-  letter-spacing: 0.08em;
 }
 
-.doc-card span:last-child {
-  font-size: 12px;
-  color: var(--ink-muted);
+.doc-sep {
+  color: var(--border);
 }
 
 /* ── Footer ──────────────────────────────────────────────────────────────── */
@@ -1547,10 +1492,8 @@ body.mobile-preview .pipeline-bar {
   }
   .wf-two-col,
   .metric-strip-3,
-  .maturity-grid,
   .scale-metrics,
-  .protocol-grid,
-  .doc-links {
+  .protocol-grid {
     grid-template-columns: 1fr;
   }
   .pipe-arrow {

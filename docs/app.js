@@ -184,6 +184,16 @@
     });
   }
 
+  function renderGateStatusPill(mode, approvedText) {
+    if (mode === "blocked") {
+      return '<span class="pill err">Blocked (Exit 2)</span>';
+    }
+    if (mode === "approved") {
+      return `<span class="pill ok">${escapeHtml(approvedText)}</span>`;
+    }
+    return '<span class="pill neutral">Locked · Awaiting Approval</span>';
+  }
+
   function renderReceiptHtml(mode, gate, details) {
     if (!mode) return "";
     const isBlocked = mode === "blocked";
@@ -336,7 +346,7 @@
       <div class="gate-bar">
         <div class="gate-head">
           <span class="gate-title">3. Human Decision Gate</span>
-          <span class="pill accent">Fail-Closed --confirm Lock</span>
+          ${renderGateStatusPill(state.hitlMode, "Approved · Drafts Only")}
         </div>
         <p class="wf-note">Read-only preview (<code>sh_read.py</code>) cannot mutate state. Test skipping human approval or confirm after verifying customer <code>204</code> vs. <code>701</code>.</p>
         <div class="btn-row">
@@ -471,7 +481,7 @@
       <div class="gate-bar">
         <div class="gate-head">
           <span class="gate-title">Export &amp; Contract Verification Gate</span>
-          <span class="pill accent">Fail-Closed --confirm Lock</span>
+          ${renderGateStatusPill(state.hitlMode, "Approved · Exported")}
         </div>
         <p class="wf-note">Exporting accounting import files requires <code>--confirm</code> and runs an immediate post-write <code>verify_buchungen_txt()</code> check.</p>
         <div class="btn-row">

@@ -20,7 +20,7 @@
         "model_tier": "Vision (messy OCR) → Fast Tier (CLI) → 0-Token Python (Verify)",
         "enterprise_equivalent": "Unstructured PDFs / contracts / briefs → ERP/CRM drafts with brand, localization & entity-resolution gates"
       },
-      "summary": "2-item batch (1 invoice + 1 offer) with intentional trades shorthand and OCR typos (ELB, Hacken, große, Einlauhblech, Simms). Normalized deterministically to Swiss German (de-CH), recalculated at 8.1% MWST, flagged with an ambiguous ADRESSE match warning for \"Mühle\" (Adress_id=204 vs 701), and verified for Rechnung:/Offerte: Subject↔Body parity.",
+      "summary": "Turns messy trades notes into verified invoice and offer drafts with 0-token normalization, entity-match warnings, and a human write gate.",
       "cli_command": "./scripts/sh_read.py preview-batch examples/sample_draft_batch.json",
       "normalizations": [
         {
@@ -359,7 +359,7 @@
         "model_tier": "Fast Tier (orchestration) → 0-Token Python (tax math & .txt contract)",
         "enterprise_equivalent": "SOX/IFRS tax & compliance filing + strict legacy EDI/CSV import verification"
       },
-      "summary": "Swiss Saldosteuersatz (3.7% ZS / 5.3% M, vereinnahmt) return across Ziffer 200, 321, and 331. Verifies 2202/2203 clearing accounts down to 0 Rappen residual (2368 + 2816 = 5184.00; 2014 + 1064 = 3078.00) and validates the headerless CR-delimited 10-column Agent Buchungen Import .txt.",
+      "summary": "Computes the Swiss flat-rate VAT return, reconciles clearing accounts to 0 Rappen, and verifies the legacy CR-delimited import file.",
       "cli_command": "./scripts/sh_read.py mwst --year 2026 --half 2 && ./scripts/sh_read.py verify-txt examples/sample_buchungen_import.txt",
       "hitl_gate": {
         "title": "Interactive Export & Contract Verification Gate",
@@ -443,7 +443,7 @@
         "model_tier": "0-Token Python (simulation) → Flagship Tier (complex closing judgment only)",
         "enterprise_equivalent": "Forecasting / compensation / budget scenario modeling with deterministic pre-condition blockers"
       },
-      "summary": "Steers year-end Jahresergebnis toward CHF 0 ± 50 via one combined mid-December Bezug payout rounded to CHF 50 across 5001 (Nadine Keller), 5002 (Lukas Meier), and 5009 (Marco Brunner). Excludes 5003 (Timo Schmid), keeps BVG fixed, evaluates 0% / 50% / 100% H2 MWST open-invoice collection sensitivity, and checks the 1010 cash buffer.",
+      "summary": "Simulates a year-end bonus pool to steer profit toward CHF 0 while blocking premature export until closing preconditions pass.",
       "cli_command": "./scripts/sh_read.py tax-zero --year 2026 --kwargs-json '{\"as_of\":\"2026-12-15\",\"open_invoices_chf\":14500}'",
       "hitl_gate": {
         "title": "Policy Guardrail Beyond --confirm (Phase A Blocker)",
@@ -581,7 +581,7 @@
         "model_tier": "Progressive Micro-Skills + Fast-Tier Default + < 4 KB Stdout Cap",
         "enterprise_equivalent": "Thin bounded CLIs for local/legacy systems vs. governed MCP for cloud SSO ecosystems — sharing the same context & HITL discipline"
       },
-      "summary": "Side-by-side comparison of Legacy MCP Multi-Turn Loop vs. Zero-MCP Turn-0 Harvester + Read/Write CLI using exact measured byte and line counts from ADR-001. Eliminates 4,158–12,853 bytes of always-on MCP tool schemas and replaces the 10,403-byte WORKFLOWS.md manual with 3 on-demand micro-skills.",
+      "summary": "Compares measured per-turn context bytes against a legacy MCP setup and outlines when to choose bounded CLIs vs. governed MCP.",
       "cli_command": "wc -c -l GEMINI.md .agents/skills/*/SKILL.md",
       "rendered_output": "### Measured Prompt-Context Footprint (Before vs. After)\n- Legacy always-loaded baseline (rules + WORKFLOWS.md + 7 active MCP schemas):\n  - Compact JSON schemas: 15,728 bytes (1,167 + 10,403 + 4,158)\n  - Pretty JSON schemas:  18,570 bytes (1,167 + 10,403 + 7,000)\n- KontorAgent-Demo baseline (GEMINI.md + 1 micro-skill + 0 MCP schemas):\n  - GEMINI.md:            1,247 bytes (7 lines, strictly < 40 lines)\n  - 1 micro-skill:        790–1,615 bytes (20–32 lines, loaded on demand)\n  - Active MCP schemas:   0 bytes (-100%)\n  - Total per turn:       2,037–2,862 bytes (-81.8% to -89.0%)\n\n### Live Dry-Run Classes Caught Before Production\n1. SQL schema drift: TotalNetto vs. GesamtNettoFW / _rowid\n2. Lookup key normalization: Adress_id vs. adress_id, RA_Email vs. email\n3. Unresolved customer: NoneType crash → graceful exit 1 with diagnostic\n4. Test isolation: load_dotenv() moved strictly into CLI main()",
       "guardrails": [
