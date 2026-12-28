@@ -350,7 +350,7 @@
     {
       "id": "mwst-h2-2026",
       "icon": "🏦",
-      "title": "Bi-Annual MWST-Abrechnung",
+      "title": "Bi-Annual VAT / MWST",
       "subtitle": "Compliance Audit · 0 Rappen",
       "badge": "0 / 0 Rappen Residual",
       "badgeClass": "ok",
@@ -434,7 +434,7 @@
     {
       "id": "tax-zero-phase-a",
       "icon": "⚖️",
-      "title": "Workflow 7 Tax-Zero",
+      "title": "Year-End Tax-Zero",
       "subtitle": "Decision Simulation · Policy Lock",
       "badge": "Nov Payroll Guard",
       "badgeClass": "warn",
@@ -572,7 +572,7 @@
     {
       "id": "zero-mcp-audit",
       "icon": "⚡",
-      "title": "Zero-MCP Architecture Audit",
+      "title": "Token Economics & Protocol Right-Sizing",
       "subtitle": "Token Economics · Org Scale",
       "badge": "0 MCP Schema Bytes",
       "badgeClass": "accent",
