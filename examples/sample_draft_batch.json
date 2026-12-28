@@ -16,7 +16,7 @@
     "email_body": "Liebe alle,\n\nanbei senden wir Euch unsere Rechnung betreffend Sanierung Dachrinne Ostseite, Arlesheim.\n\nFreundliche Grüsse\nWerkhof Team",
     "positions": [
       {
-        "bezeichnung": "ELB und große Hacken montieren inkl. kl. & verbrauchsmaterial",
+        "bezeichnung": "ELB und große Haken montieren inkl. kl. & verbrauchsmaterial",
         "einheit": "Std.",
         "menge": 6.5,
         "einzelpreis_netto_chf": 120.00,
@@ -24,7 +24,7 @@
         "steuersatz": "U8.1 ZS"
       },
       {
-        "bezeichnung": "Einlauhblech Titanzink nach Mass",
+        "bezeichnung": "Einlaufblech Titanzink nach Mass",
         "einheit": "Stk.",
         "menge": 2,
         "einzelpreis_netto_chf": 210.00,
@@ -50,7 +50,7 @@
     "email_body": "Liebe alle,\n\nanbei senden wir Euch unsere Offerte betreffend Neuanstrich Ladeneingang Therwil.\n\nFreundliche Grüsse\nWerkhof Team",
     "positions": [
       {
-        "bezeichnung": "Simms anschleifen und 2x deckend streichen",
+        "bezeichnung": "Sims anschleifen und 2x deckend streichen",
         "einheit": "Psch.",
         "menge": 1,
         "einzelpreis_netto_chf": 1450.00,

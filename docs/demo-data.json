@@ -24,24 +24,12 @@
       "cli_command": "./scripts/sh_read.py preview-batch examples/sample_draft_batch.json",
       "normalizations": [
         {
-          "from": "ELB",
-          "to": "Einlaufblech"
-        },
-        {
-          "from": "Einlauhblech",
-          "to": "Einlaufblech"
-        },
-        {
-          "from": "Hacken",
-          "to": "Haken"
-        },
-        {
           "from": "große",
           "to": "grosse"
         },
         {
-          "from": "Simms",
-          "to": "Sims"
+          "from": "ELB",
+          "to": "Einlaufblech"
         },
         {
           "from": "kl. & verbrauchsmaterial",
@@ -73,9 +61,9 @@
           "detail": "Converted \"große\" → \"grosse\" across kopftext and positions at 0 LLM tokens."
         },
         {
-          "name": "Shorthand & OCR Normalization",
+          "name": "Shop Glossary Guardrails",
           "status": "PASS",
-          "detail": "ELB → Einlaufblech, Hacken → Haken, Einlauhblech → Einlaufblech, Simms → Sims, kl. & verbrauchsmaterial → Kleinmaterial."
+          "detail": "ELB → Einlaufblech, kl. & verbrauchsmaterial → Kleinmaterial (unknown OCR typos handled by LLM during extraction)."
         },
         {
           "name": "ADRESSE Multi-Match",

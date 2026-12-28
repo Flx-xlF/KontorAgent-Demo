@@ -15,15 +15,13 @@ import re
 from typing import Any, Dict, List, Optional, Tuple
 
 
-# Deterministic Swiss-German trades shorthand & common typo replacements.
+# Deterministic Swiss-German shop glossary & canonical billing terms.
+# Non-word OCR typos are handled by the LLM during extraction; this 0-token
+# layer only enforces locale invariants (ß -> ss) and proprietary shorthand.
 # Order matters: longer multi-word phrases before single-word tokens.
 _SHORTHAND_REPLACEMENTS: Tuple[Tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bkl\.\s*&\s*verbrauchsmaterial\b", re.IGNORECASE), "Kleinmaterial"),
     (re.compile(r"\bELB\b", re.IGNORECASE), "Einlaufblech"),
-    (re.compile(r"\bEinlauhblech\b", re.IGNORECASE), "Einlaufblech"),
-    (re.compile(r"\bHacken\b", re.IGNORECASE), "Haken"),
-    (re.compile(r"\bDämung\b", re.IGNORECASE), "Dämmung"),
-    (re.compile(r"\bSimms\b", re.IGNORECASE), "Sims"),
 )
 
 DEFAULT_SIGN_OFF = "Werkhof Team"
@@ -64,7 +62,7 @@ EXPECTED_BUCHUNGEN_COLUMNS = (
 
 
 def normalize_de_ch_text(text: Optional[str]) -> str:
-    """Strictly replace ß with ss and expand known trades shorthands/typos."""
+    """Strictly replace ß with ss and expand canonical shop glossary terms."""
     if not text:
         return "" if text is None else text
     out = text.replace("ß", "ss").replace("ẞ", "SS")

@@ -32,14 +32,11 @@ class TestKontorVerifiers(unittest.TestCase):
     """0-token deterministic verifier tests (no DB or network required)."""
 
     def test_normalize_de_ch_replaces_eszett_and_shorthands(self) -> None:
-        raw = "Große ELB mit Hacken, Einlauhblech, Dämung, Simms und kl. & verbrauchsmaterial"
+        raw = "Große ELB mit Haken und kl. & verbrauchsmaterial"
         norm = kv.normalize_de_ch_text(raw)
         self.assertNotIn("ß", norm)
         self.assertIn("Grosse", norm)
         self.assertIn("Einlaufblech", norm)
-        self.assertIn("Haken", norm)
-        self.assertIn("Dämmung", norm)
-        self.assertIn("Sims", norm)
         self.assertIn("Kleinmaterial", norm)
 
     def test_validate_sales_draft_catches_eszett_wrong_tax_and_parity(self) -> None:

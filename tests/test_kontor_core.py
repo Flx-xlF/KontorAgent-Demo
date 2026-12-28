@@ -104,7 +104,7 @@ class TestKontorCore(unittest.TestCase):
     def test_create_sales_draft_preview_and_transactional_commit(self) -> None:
         positions = [
             {
-                "bezeichnung": "ELB und große Hacken montieren",
+                "bezeichnung": "ELB und große Haken montieren",
                 "einheit": "Std.",
                 "menge": 4,
                 "einzelpreis_netto_chf": 120.0,
@@ -127,7 +127,6 @@ class TestKontorCore(unittest.TestCase):
         self.assertEqual(prev["preview"]["totals"]["brutto_chf"], "518.88")
         self.assertIn("Einlaufblech", prev["preview"]["positions"][0]["bezeichnung"])
         self.assertIn("grosse", prev["preview"]["positions"][0]["bezeichnung"])
-        self.assertIn("Haken", prev["preview"]["positions"][0]["bezeichnung"])
 
         MockCubeSQLTCPHandler.executed_sql.clear()
         committed = kt.create_sales_draft(
