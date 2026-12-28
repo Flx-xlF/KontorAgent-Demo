@@ -20,7 +20,7 @@ Early prototypes exposed ShakeHands Kontor 2019 / cubeSQL operations through a l
    - `scripts/sh_read.py` caps every stdout response at `< 4 KB` (`STDOUT_LIMIT_BYTES = 3800`) and archives full JSON payloads to `scratch/` for deterministic downstream steps.
    - `harvest-inbox` performs the `7020` lock preflight, downscales scans `> 1600px`, queries open `Entwurf` drafts, and emits a compact Markdown fact sheet in a single call.
 3. **Deterministic 0-token Python normalization & verification:**
-   - Offload `ß -> ss`, Swiss trades shorthand expansion (`ELB`, `Hacken`, `Dämung`, `Simms`, `kl. & verbrauchsmaterial`), `8.1%` MWST math verification, Ressort/account/tax pairing, `Rechnung:`/`Offerte:` Subject↔Body Kürzestbeschrieb parity, and headerless CR-delimited 10-column `.txt` validation into `core/kontor_verify.py` (0 LLM tokens).
+   - Offload `ß -> ss`, Swiss trades shorthand and OCR typo normalization (e.g., `ELB`, `kl. & verbrauchsmaterial`, `Hacken → Haken`, `Dämung → Dämmung`, `Simms → Sims`), `8.1%` MWST math verification, Ressort/account/tax pairing, `Rechnung:`/`Offerte:` Subject↔Body Kürzestbeschrieb parity, and headerless CR-delimited 10-column `.txt` validation into `core/kontor_verify.py` (0 LLM tokens).
 4. **Explicit model tiering:**
    - Route CLI orchestration, batch commits, bi-annual MWST, routine SQL, and `.txt` verification to a fast/low-cost model tier.
    - Escalate to a flagship/vision model strictly for messy handwritten scans or complex year-end closing judgment calls.

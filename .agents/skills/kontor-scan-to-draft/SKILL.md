@@ -23,7 +23,7 @@ description: Process raw_invoices/ and raw_offers/ scans into validated Entwurf 
    ```bash
    ./scripts/sh_read.py preview-batch scratch/batch.json
    ```
-   Verifies `ß -> ss`, shorthand expansion (`ELB`, `Hacken`, `Dämung`), `8.1%` MWST math, `Werkhof Team` sign-off, and `Rechnung:` / `Offerte:` Subject↔Body Kürzestbeschrieb parity.
+   Verifies `ß -> ss`, shorthand and OCR typo normalization (`ELB`, `Hacken -> Haken`, `Dämung -> Dämmung`), `8.1%` MWST math, `Werkhof Team` sign-off, and `Rechnung:` / `Offerte:` Subject↔Body Kürzestbeschrieb parity.
 5. **Confirm & commit:** Present the `< 4 KB` preview to the human operator. Only after explicit approval run:
    ```bash
    ./scripts/sh_write.py commit-batch scratch/validated_batch.json --confirm

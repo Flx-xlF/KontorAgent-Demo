@@ -20,7 +20,7 @@
         "model_tier": "Vision (messy OCR) → Fast Tier (CLI) → 0-Token Python (Verify)",
         "enterprise_equivalent": "Unstructured PDFs / contracts / briefs → ERP/CRM drafts with brand, localization & entity-resolution gates"
       },
-      "summary": "2-item batch (1 invoice + 1 offer) with intentional trades shorthand (ELB, Hacken, große, Einlauhblech, Simms). Normalized deterministically to Swiss German (de-CH), recalculated at 8.1% MWST, flagged with an ambiguous ADRESSE match warning for \"Mühle\" (Adress_id=204 vs 701), and verified for Rechnung:/Offerte: Subject↔Body parity.",
+      "summary": "2-item batch (1 invoice + 1 offer) with intentional trades shorthand and OCR typos (ELB, Hacken, große, Einlauhblech, Simms). Normalized deterministically to Swiss German (de-CH), recalculated at 8.1% MWST, flagged with an ambiguous ADRESSE match warning for \"Mühle\" (Adress_id=204 vs 701), and verified for Rechnung:/Offerte: Subject↔Body parity.",
       "cli_command": "./scripts/sh_read.py preview-batch examples/sample_draft_batch.json",
       "normalizations": [
         {
@@ -73,7 +73,7 @@
           "detail": "Converted \"große\" → \"grosse\" across kopftext and positions at 0 LLM tokens."
         },
         {
-          "name": "Shorthand Dictionary",
+          "name": "Shorthand & OCR Normalization",
           "status": "PASS",
           "detail": "ELB → Einlaufblech, Hacken → Haken, Einlauhblech → Einlaufblech, Simms → Sims, kl. & verbrauchsmaterial → Kleinmaterial."
         },
