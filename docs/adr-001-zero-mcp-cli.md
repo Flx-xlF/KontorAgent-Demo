@@ -50,6 +50,17 @@ Choosing a Zero-MCP CLI architecture here is a **context-driven trade-off for a 
 | **Context & schema footprint** | `0 B` always-on tool schemas (`−81.8%` to `−89.0%` baseline prompt footprint here); `--help` & micro-skills loaded strictly on demand | Higher baseline schema overhead unless tool catalogs are tightly scoped/routed; benefits from progressive skill disclosure and `< 4 KB` response caps |
 | **Shared governance invariants** | Hard read/write split, deterministic 0-token verifiers, fail-closed `--confirm` HITL gates, and mock-harness CI | Identical governance discipline applied at the MCP gateway/tool boundary (RBAC, OAuth scopes, deterministic validators, and human approval gates) |
 
+## Consequences & Trade-Offs
+
+**What we gained:**
+- **`−81.8%` to `−89.0%` smaller baseline prompt context** per turn, lower latency, and zero external `pip` dependencies.
+- **Simpler security boundaries:** Read-only (`sh_read.py`) and mutating (`sh_write.py --confirm`) permissions are enforced at the OS/CLI entrypoint level rather than inside a single long-lived server process.
+
+**What we intentionally gave up:**
+- **Shell-harness dependency:** The agent runtime must be permitted to invoke local CLI commands; environments restricted strictly to remote HTTP/MCP connectors cannot use this pattern directly.
+- **No dynamic protocol-level schema discovery or OAuth/SSO:** Adding or changing a subcommand requires keeping CLI `--help`, micro-skills, and `tests/test_cli_workflows.py` in sync via CI rather than advertising live JSON schemas over MCP.
+- **Single-host scope:** Tailored to a local desktop database (`cubeSQL`); scaling to multi-user cloud SaaS workflows would warrant wrapping the same deterministic `core/` engine behind a governed MCP server.
+
 ## Lessons from Live Dry Runs (Mock vs. Reality)
 
 Before publishing this blueprint, running live read-only dry runs against real desktop cubeSQL schemas caught four concrete failure classes that synthetic mocks initially missed:
