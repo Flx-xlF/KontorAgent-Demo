@@ -13,6 +13,7 @@
     scenarioSummary: document.getElementById("scenarioSummary"),
     scenarioBadge: document.getElementById("scenarioBadge"),
     cliCommand: document.getElementById("cliCommand"),
+    normStrip: document.getElementById("normStrip"),
     auditVisual: document.getElementById("auditVisual"),
     renderedOutput: document.getElementById("renderedOutput"),
     guardrailGrid: document.getElementById("guardrailGrid"),
@@ -49,6 +50,23 @@
         renderActiveScenario();
       });
     });
+  }
+
+  function renderNormStrip(scenario) {
+    const items = scenario.normalizations || [];
+    if (!items.length) {
+      els.normStrip.classList.add("hidden");
+      els.normStrip.innerHTML = "";
+      return;
+    }
+    const chips = items
+      .map(
+        (n) =>
+          `<span class="norm-chip">${escapeHtml(n.from)}<span class="arrow">→</span><strong>${escapeHtml(n.to)}</strong></span>`
+      )
+      .join("");
+    els.normStrip.innerHTML = `<span class="norm-label">0-Token Normalized</span>${chips}`;
+    els.normStrip.classList.remove("hidden");
   }
 
   function renderAuditVisual(scenario) {
@@ -92,6 +110,7 @@
     els.scenarioBadge.className = `pill ${scenario.badgeClass || "ok"}`;
     els.cliCommand.textContent = scenario.cli_command;
     els.renderedOutput.textContent = scenario.rendered_output;
+    renderNormStrip(scenario);
     renderAuditVisual(scenario);
 
     els.guardrailGrid.innerHTML = (scenario.guardrails || [])

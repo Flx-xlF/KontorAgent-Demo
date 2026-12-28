@@ -15,9 +15,35 @@
       "subtitle": "Valid=OK + Multi-Match Warn",
       "badge": "0-Token Normalized",
       "badgeClass": "ok",
-      "summary": "2-item batch (1 invoice + 1 offer) with intentional trades shorthand (ELB, Hacken, große, Einlauhblech, Simms). Normalized deterministically to Swiss German (de-CH), recalculated at 8.1% MWST, flagged with an ambiguous ADRESSE match warning (Adress_id=204 vs 512 vs 701), and verified for Rechnung:/Offerte: Subject↔Body parity.",
+      "summary": "2-item batch (1 invoice + 1 offer) with intentional trades shorthand (ELB, Hacken, große, Einlauhblech, Simms). Normalized deterministically to Swiss German (de-CH), recalculated at 8.1% MWST, flagged with an ambiguous ADRESSE match warning for \"Mühle\" (Adress_id=204 vs 701), and verified for Rechnung:/Offerte: Subject↔Body parity.",
       "cli_command": "./scripts/sh_read.py preview-batch examples/sample_draft_batch.json",
-      "rendered_output": "### Batch Preview\n- **Draft 1** (`Adress_id=204`, `doc_type=rechnung`): Netto=1200.00 | MWST=97.20 | Brutto=1297.20 | Valid=OK\n  - Header: Betreff=`RESSORT SPENGLEREI/BLECHARBEITEN` | Anrede=`SANIERUNG DACHRINNE UND EINLAUFBLECH OSTSEITE`\n  - Email: To=`info@alte-muehle.example` | Subject=`Rechnung: Sanierung Dachrinne Ostseite` | Body: Liebe alle, /  / anbei senden wir Euch die Rechnung für Sanierung Dachrinne Ostseite. /  / Freundliche Grüsse / Werkhof Team\n  - WARN: Multiple customer matches for 'M': candidates Adress_id=204, 512, 701; selected 204.\n- **Draft 2** (`Adress_id=512`, `doc_type=angebot`): Netto=1450.00 | MWST=117.45 | Brutto=1567.45 | Valid=OK\n  - Header: Betreff=`RESSORT MALERATELIER/RENOVATIONEN` | Anrede=`NEUANSTRICH LADENEINGANG THERWIL`\n  - Email: To=`buchhaltung@lindenhof.example` | Subject=`Offerte: Neuanstrich Ladeneingang Therwil` | Body: Liebe alle, /  / anbei senden wir Euch unsere Offerte für Neuanstrich Ladeneingang Therwil. /  / Freundliche Grüsse / Werkhof Team\n\nValidated payload saved to `scratch/validated_batch.json`.",
+      "normalizations": [
+        {
+          "from": "ELB",
+          "to": "Einlaufblech"
+        },
+        {
+          "from": "Einlauhblech",
+          "to": "Einlaufblech"
+        },
+        {
+          "from": "Hacken",
+          "to": "Haken"
+        },
+        {
+          "from": "große",
+          "to": "grosse"
+        },
+        {
+          "from": "Simms",
+          "to": "Sims"
+        },
+        {
+          "from": "kl. & verbrauchsmaterial",
+          "to": "Kleinmaterial"
+        }
+      ],
+      "rendered_output": "### Batch Preview\n- **Draft 1** (`Adress_id=204`, `doc_type=rechnung`): Netto=1200.00 | MWST=97.20 | Brutto=1297.20 | Valid=OK\n  - Header: Betreff=`RESSORT SPENGLEREI/BLECHARBEITEN` | Anrede=`SANIERUNG DACHRINNE UND EINLAUFBLECH OSTSEITE`\n  - Email: To=`info@alte-muehle.example` | Subject=`Rechnung: Sanierung Dachrinne Ostseite, Arlesheim` | Body: Liebe alle, /  / anbei senden wir Euch unsere Rechnung betreffend Sanierung Dachrinne Ostseite, Arlesheim. /  / Freundliche Grüsse / Werkhof Team\n  - WARN: Multiple customer matches for 'Mühle': candidates Adress_id=204, 701; selected 204.\n- **Draft 2** (`Adress_id=512`, `doc_type=angebot`): Netto=1450.00 | MWST=117.45 | Brutto=1567.45 | Valid=OK\n  - Header: Betreff=`RESSORT MALERATELIER/RENOVATIONEN` | Anrede=`NEUANSTRICH LADENEINGANG THERWIL`\n  - Email: To=`buchhaltung@lindenhof.example` | Subject=`Offerte: Neuanstrich Ladeneingang Therwil` | Body: Liebe alle, /  / anbei senden wir Euch unsere Offerte betreffend Neuanstrich Ladeneingang Therwil. /  / Freundliche Grüsse / Werkhof Team\n\nValidated payload saved to `scratch/validated_batch.json`.",
       "guardrails": [
         {
           "name": "de-CH ß → ss",
@@ -32,7 +58,7 @@
         {
           "name": "ADRESSE Multi-Match",
           "status": "WARN",
-          "detail": "Query \"M\" matched Adress_id=204, 512, 701 (Tenant 2 Adress_id=999 blocked by Firma_id=1 lock)."
+          "detail": "Query \"Mühle\" matched Adress_id=204 (Mühlebach Immobilien AG) and Adress_id=701 (Genossenschaft Alte Mühle). Tenant 2 (999) blocked by Firma_id=1 lock."
         },
         {
           "name": "8.1% MWST Math",
@@ -47,7 +73,7 @@
         {
           "name": "Subject↔Body Parity",
           "status": "PASS",
-          "detail": "Rechnung: & Offerte: prefixes and exact Kürzestbeschrieb repeated in email body."
+          "detail": "Rechnung: & Offerte: prefixes and exact Kürzestbeschrieb repeated via \"unsere Rechnung/Offerte betreffend ...\"."
         },
         {
           "name": "Werkhof Team Sign-Off",
@@ -60,19 +86,19 @@
         {
           "draft": {
             "doc_type": "rechnung",
-            "customer_query": "M",
+            "customer_query": "Mühle",
             "ressort": "SPENGLEREI",
             "datum": "2026-12-10",
             "betreff": "RESSORT SPENGLEREI/BLECHARBEITEN",
             "anrede": "SANIERUNG DACHRINNE UND EINLAUFBLECH OSTSEITE",
-            "kurzbeschrieb": "Sanierung Dachrinne Ostseite",
+            "kurzbeschrieb": "Sanierung Dachrinne Ostseite, Arlesheim",
             "bearbeiter": "Lukas Meier",
-            "kopftext": "Liebe alle,\nwie besprochen senden wir Euch die Rechnung für Sanierung Dachrinne Ostseite (grosse Arbeiten abgeschlossen).",
+            "kopftext": "Liebe alle,\nwie besprochen senden wir Euch unsere Rechnung betreffend Sanierung Dachrinne Ostseite, Arlesheim (grosse Arbeiten abgeschlossen).",
             "fusstext": "Zahlbar innert 30 Tagen netto.",
             "grussformel": "Freundliche Grüsse\nWerkhof Team",
             "email_to": "info@alte-muehle.example",
-            "email_subject": "Rechnung: Sanierung Dachrinne Ostseite",
-            "email_body": "Liebe alle,\n\nanbei senden wir Euch die Rechnung für Sanierung Dachrinne Ostseite.\n\nFreundliche Grüsse\nWerkhof Team",
+            "email_subject": "Rechnung: Sanierung Dachrinne Ostseite, Arlesheim",
+            "email_body": "Liebe alle,\n\nanbei senden wir Euch unsere Rechnung betreffend Sanierung Dachrinne Ostseite, Arlesheim.\n\nFreundliche Grüsse\nWerkhof Team",
             "positions": [
               {
                 "bezeichnung": "Einlaufblech und grosse Haken montieren inkl. Kleinmaterial",
@@ -105,16 +131,16 @@
               "bearbeiter": "Lukas Meier",
               "betreff": "RESSORT SPENGLEREI/BLECHARBEITEN",
               "anrede": "SANIERUNG DACHRINNE UND EINLAUFBLECH OSTSEITE",
-              "kopftext": "Liebe alle,\nwie besprochen senden wir Euch die Rechnung für Sanierung Dachrinne Ostseite (grosse Arbeiten abgeschlossen).",
+              "kopftext": "Liebe alle,\nwie besprochen senden wir Euch unsere Rechnung betreffend Sanierung Dachrinne Ostseite, Arlesheim (grosse Arbeiten abgeschlossen).",
               "fusstext": "Zahlbar innert 30 Tagen netto.",
               "grussformel": "Freundliche Grüsse\nWerkhof Team",
               "notizen": "",
               "customer": {
                 "adress_id": 204,
-                "name1": "Reto Baumann",
-                "matchcode": "Baumann Reto",
-                "rechn_anschrift": "Reto Baumann\nHauptstrasse 44\n4142 Münchenstein",
-                "email": "reto.baumann@example.ch"
+                "name1": "Mühlebach Immobilien AG",
+                "matchcode": "Mühlebach",
+                "rechn_anschrift": "Mühlebach Immobilien AG\nHauptstrasse 44\n4142 Münchenstein",
+                "email": "verwaltung@muehlebach.example"
               },
               "positions": [
                 {
@@ -146,15 +172,15 @@
                 "brutto_chf": "1297.20"
               },
               "email": {
-                "to": "reto.baumann@example.ch",
-                "subject": "Rechnung: Sanierung Dachrinne Ostseite",
-                "body": "Guten Tag Reto,\n\nanbei senden wir Ihnen unsere Rechnung für Sanierung Dachrinne Ostseite.\n\nBei Fragen stehen wir gerne zur Verfügung.\n\nFreundliche Grüsse\nWerkhof Team"
+                "to": "verwaltung@muehlebach.example",
+                "subject": "Rechnung: Sanierung Dachrinne Ostseite, Arlesheim",
+                "body": "Liebe alle,\n\nanbei senden wir Euch unsere Rechnung betreffend Sanierung Dachrinne Ostseite, Arlesheim.\n\nBei Fragen stehen wir gerne zur Verfügung.\n\nFreundliche Grüsse\nWerkhof Team"
               }
             },
             "email": {
-              "to": "reto.baumann@example.ch",
-              "subject": "Rechnung: Sanierung Dachrinne Ostseite",
-              "body": "Guten Tag Reto,\n\nanbei senden wir Ihnen unsere Rechnung für Sanierung Dachrinne Ostseite.\n\nBei Fragen stehen wir gerne zur Verfügung.\n\nFreundliche Grüsse\nWerkhof Team"
+              "to": "verwaltung@muehlebach.example",
+              "subject": "Rechnung: Sanierung Dachrinne Ostseite, Arlesheim",
+              "body": "Liebe alle,\n\nanbei senden wir Euch unsere Rechnung betreffend Sanierung Dachrinne Ostseite, Arlesheim.\n\nBei Fragen stehen wir gerne zur Verfügung.\n\nFreundliche Grüsse\nWerkhof Team"
             },
             "warnings": []
           },
@@ -162,7 +188,7 @@
             "ok": true,
             "errors": [],
             "warnings": [
-              "Multiple customer matches for 'M': candidates Adress_id=204, 512, 701; selected 204."
+              "Multiple customer matches for 'Mühle': candidates Adress_id=204, 701; selected 204."
             ],
             "checks": [
               {
@@ -203,7 +229,7 @@
             "grussformel": "Freundliche Grüsse\nWerkhof Team",
             "email_to": "buchhaltung@lindenhof.example",
             "email_subject": "Offerte: Neuanstrich Ladeneingang Therwil",
-            "email_body": "Liebe alle,\n\nanbei senden wir Euch unsere Offerte für Neuanstrich Ladeneingang Therwil.\n\nFreundliche Grüsse\nWerkhof Team",
+            "email_body": "Liebe alle,\n\nanbei senden wir Euch unsere Offerte betreffend Neuanstrich Ladeneingang Therwil.\n\nFreundliche Grüsse\nWerkhof Team",
             "positions": [
               {
                 "bezeichnung": "Sims anschleifen und 2x deckend streichen",
@@ -259,13 +285,13 @@
               "email": {
                 "to": "buchhaltung@lindenhof.example",
                 "subject": "Offerte: Neuanstrich Ladeneingang Therwil",
-                "body": "Liebe alle,\n\nanbei senden wir Euch unsere Offerte für Neuanstrich Ladeneingang Therwil.\n\nBei Fragen stehen wir gerne zur Verfügung.\n\nFreundliche Grüsse\nWerkhof Team"
+                "body": "Liebe alle,\n\nanbei senden wir Euch unsere Offerte betreffend Neuanstrich Ladeneingang Therwil.\n\nBei Fragen stehen wir gerne zur Verfügung.\n\nFreundliche Grüsse\nWerkhof Team"
               }
             },
             "email": {
               "to": "buchhaltung@lindenhof.example",
               "subject": "Offerte: Neuanstrich Ladeneingang Therwil",
-              "body": "Liebe alle,\n\nanbei senden wir Euch unsere Offerte für Neuanstrich Ladeneingang Therwil.\n\nBei Fragen stehen wir gerne zur Verfügung.\n\nFreundliche Grüsse\nWerkhof Team"
+              "body": "Liebe alle,\n\nanbei senden wir Euch unsere Offerte betreffend Neuanstrich Ladeneingang Therwil.\n\nBei Fragen stehen wir gerne zur Verfügung.\n\nFreundliche Grüsse\nWerkhof Team"
             },
             "warnings": []
           },

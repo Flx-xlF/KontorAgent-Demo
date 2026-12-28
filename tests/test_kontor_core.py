@@ -83,7 +83,7 @@ class TestKontorCore(unittest.TestCase):
         res = kt.find_customer("TenantTwo")
         self.assertEqual(res["matches"], [])
 
-        multi = kt.find_customer("M")
+        multi = kt.find_customer("Mühle")
         ids = {m["adress_id"] for m in multi["matches"]}
         self.assertIn(701, ids)
         self.assertIn(204, ids)

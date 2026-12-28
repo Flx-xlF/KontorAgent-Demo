@@ -30,10 +30,10 @@
       <p class="eyebrow">ZERO-MCP · PYTHON 3 STDLIB · SWISS SME ACCOUNTING BLUEPRINT</p>
       <h1>KontorAgent <span class="muted">(Demo)</span></h1>
       <p class="lead">
-        Human-in-the-loop financial operations for legacy Swiss desktop accounting
-        (<strong>Werkhof Genossenschaft</strong>, fictional <code>Firma_id = 1</code>).
-        Native binary <code>SQLS v4</code> TCP client, token-budgeted <code>&lt; 4 KB</code> CLIs,
-        on-demand micro-skills, and 0-token deterministic <code>de-CH</code>, MWST, and Tax-Zero guardrails.
+        Safe, cost-disciplined AI operations for legacy Swiss desktop accounting — where deterministic Python handles tax math, <code>de-CH</code> compliance, and write gates, and humans own final sign-off.
+      </p>
+      <p class="lead lead-sub">
+        Fictional <strong>Werkhof Genossenschaft</strong> (<code>Firma_id = 1</code>) blueprint built with a pure-stdlib cubeSQL binary TCP client, <code>&lt; 4 KB</code> read/write CLIs, and on-demand micro-skills.
       </p>
       <div class="kpi-strip">
         <div class="kpi">
@@ -84,6 +84,7 @@
       </div>
 
       <div class="panel" id="panelOutput" role="tabpanel">
+        <div id="normStrip" class="norm-strip hidden" aria-label="0-Token normalization diff strip"></div>
         <div id="auditVisual" class="audit-visual hidden"></div>
         <pre class="terminal" id="renderedOutput"></pre>
       </div>
@@ -99,15 +100,15 @@
     </section>
 
     <section class="doc-links">
-      <a class="doc-card" href="adr-001-zero-mcp-cli.md">
+      <a class="doc-card" href="https://github.com/Flx-xlF/KontorAgent-Demo/blob/main/docs/adr-001-zero-mcp-cli.md" target="_blank" rel="noopener noreferrer">
         <span class="doc-tag">ADR-001</span>
         <strong>Zero-MCP CLI-Only Architecture</strong>
-        <span>4 optimization rules, measured byte comparisons &amp; live dry-run lessons →</span>
+        <span>4 optimization rules, measured byte comparisons &amp; live dry-run lessons ↗</span>
       </a>
-      <a class="doc-card" href="governance.md">
+      <a class="doc-card" href="https://github.com/Flx-xlF/KontorAgent-Demo/blob/main/docs/governance.md" target="_blank" rel="noopener noreferrer">
         <span class="doc-tag">GOVERNANCE</span>
         <strong>Threat Model &amp; Safety Gates</strong>
-        <span>Untrusted scans, <code>--confirm</code> write lock, tenant isolation &amp; error 7020 guard →</span>
+        <span>Untrusted scans, <code>--confirm</code> write lock, tenant isolation &amp; error 7020 guard ↗</span>
       </a>
     </section>
   </main>

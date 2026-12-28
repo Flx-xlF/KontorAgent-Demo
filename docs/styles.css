@@ -160,10 +160,16 @@ body.mobile-preview .shell {
 }
 
 .lead {
-  margin: 0 0 22px;
+  margin: 0 0 10px;
   max-width: 72ch;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.lead-sub {
+  margin: 0 0 22px;
   color: var(--ink-muted);
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .lead code {
@@ -390,6 +396,42 @@ body.mobile-preview .shell {
   margin: 0;
   font-size: 12.5px;
   color: var(--ink-muted);
+}
+
+.norm-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--ok);
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.norm-label {
+  font-weight: 700;
+  color: var(--ok);
+  margin-right: 4px;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.norm-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  color: var(--ink);
+}
+
+.norm-chip .arrow {
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 3px;
 }
 
 .audit-visual {

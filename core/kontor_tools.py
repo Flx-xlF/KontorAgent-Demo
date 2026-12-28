@@ -376,7 +376,7 @@ def create_sales_draft(
     )
     eff_email_body = (
         f"{greeting},\n\n"
-        f"anbei senden wir {pronoun} unsere {('Offerte' if art == 1 else 'Rechnung')} für {eff_kurz}.\n\n"
+        f"anbei senden wir {pronoun} unsere {('Offerte' if art == 1 else 'Rechnung')} betreffend {eff_kurz}.\n\n"
         f"Bei Fragen stehen wir gerne zur Verfügung.\n\n"
         f"Freundliche Grüsse\n{_sign_off()}"
     )

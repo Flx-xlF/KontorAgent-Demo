@@ -1,19 +1,19 @@
 [
   {
     "doc_type": "rechnung",
-    "customer_query": "M",
+    "customer_query": "Mühle",
     "ressort": "SPENGLEREI",
     "datum": "2026-12-10",
     "betreff": "RESSORT SPENGLEREI/BLECHARBEITEN",
     "anrede": "SANIERUNG DACHRINNE UND ELB OSTSEITE",
-    "kurzbeschrieb": "Sanierung Dachrinne Ostseite",
+    "kurzbeschrieb": "Sanierung Dachrinne Ostseite, Arlesheim",
     "bearbeiter": "Lukas Meier",
-    "kopftext": "Liebe alle,\nwie besprochen senden wir Euch die Rechnung für Sanierung Dachrinne Ostseite (große Arbeiten abgeschlossen).",
+    "kopftext": "Liebe alle,\nwie besprochen senden wir Euch unsere Rechnung betreffend Sanierung Dachrinne Ostseite, Arlesheim (große Arbeiten abgeschlossen).",
     "fusstext": "Zahlbar innert 30 Tagen netto.",
     "grussformel": "Freundliche Grüsse\nWerkhof Team",
     "email_to": "info@alte-muehle.example",
-    "email_subject": "Rechnung: Sanierung Dachrinne Ostseite",
-    "email_body": "Liebe alle,\n\nanbei senden wir Euch die Rechnung für Sanierung Dachrinne Ostseite.\n\nFreundliche Grüsse\nWerkhof Team",
+    "email_subject": "Rechnung: Sanierung Dachrinne Ostseite, Arlesheim",
+    "email_body": "Liebe alle,\n\nanbei senden wir Euch unsere Rechnung betreffend Sanierung Dachrinne Ostseite, Arlesheim.\n\nFreundliche Grüsse\nWerkhof Team",
     "positions": [
       {
         "bezeichnung": "ELB und große Hacken montieren inkl. kl. & verbrauchsmaterial",
@@ -47,7 +47,7 @@
     "grussformel": "Freundliche Grüsse\nWerkhof Team",
     "email_to": "buchhaltung@lindenhof.example",
     "email_subject": "Offerte: Neuanstrich Ladeneingang Therwil",
-    "email_body": "Liebe alle,\n\nanbei senden wir Euch unsere Offerte für Neuanstrich Ladeneingang Therwil.\n\nFreundliche Grüsse\nWerkhof Team",
+    "email_body": "Liebe alle,\n\nanbei senden wir Euch unsere Offerte betreffend Neuanstrich Ladeneingang Therwil.\n\nFreundliche Grüsse\nWerkhof Team",
     "positions": [
       {
         "bezeichnung": "Simms anschleifen und 2x deckend streichen",

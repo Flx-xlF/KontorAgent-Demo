@@ -72,10 +72,10 @@ def seed_demo_sqlite(db_path: Path) -> None:
             RA_Email TEXT
         );
         INSERT INTO ADRESSE VALUES (
-            204, 1, 'Reto Baumann', '', 'Baumann Reto',
+            204, 1, 'Mühlebach Immobilien AG', '', 'Mühlebach',
             'Hauptstrasse 44', '4142', 'Münchenstein',
-            'Reto Baumann\nHauptstrasse 44\n4142 Münchenstein',
-            'reto.baumann@example.ch'
+            'Mühlebach Immobilien AG\nHauptstrasse 44\n4142 Münchenstein',
+            'verwaltung@muehlebach.example'
         );
         INSERT INTO ADRESSE VALUES (
             512, 1, 'Bäckerei Lindenhof AG', '', 'Lindenhof AG',
@@ -354,7 +354,7 @@ def main() -> int:
             commands = [
                 ("status", ["status"]),
                 ("harvest-inbox", ["harvest-inbox", "--kind", "both"]),
-                ("find-customer", ["find-customer", "M"]),
+                ("find-customer", ["find-customer", "Mühle"]),
                 ("preview-batch", ["preview-batch", str(REPO_ROOT / "examples" / "sample_draft_batch.json")]),
                 ("mwst", ["mwst", "--year", "2026", "--half", "2"]),
                 (
