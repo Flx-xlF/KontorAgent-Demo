@@ -26,7 +26,7 @@ Most AI pilots stall in Finance, Operations, or Legal due to **trust gaps, secur
 | **Context Budgeting** | `< 4 KB` (`3,800 B`) stdout cap with full JSON in `scratch/`; fast-tier default, flagship reserved for messy scans. | Predictable unit economics and low latency at volume. |
 | **Mock Harness & CI** | In-process binary TCP mock server + `18` stdlib tests (zero `pip` installs, zero live DB). | Safe demos, onboarding, and regression gates from dry-run lessons. |
 
-👉 Deep dives: **[AI Enablement Playbook](docs/ai-enablement-playbook.md)** (incl. when to use bounded CLIs vs. governed MCP) · **[ADR-001: CLI vs. MCP](docs/adr-001-zero-mcp-cli.md)** · **[Governance & Threat Model](docs/governance.md)**
+👉 Deep dives: **[AI Enablement Playbook](docs/ai-enablement-playbook.md)** (adoption & rollout) · **[ADR-001: CLI vs. MCP](docs/adr-001-zero-mcp-cli.md)** (byte benchmarks & protocol right-sizing) · **[Governance & Threat Model](docs/governance.md)**
 
 ---
 
